@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Car Price Prediction Tool</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3b82f6", // Blue-500 equivalent for a trusted, professional feel
+                        "background-light": "#f3f4f6", // Gray-100
+                        "background-dark": "#111827", // Gray-900
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1f2937", // Gray-800
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+<script>
+        // Simple dark mode toggle logic
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 font-body transition-colors duration-300 min-h-screen flex flex-col">
+<nav class="bg-surface-light dark:bg-surface-dark shadow-sm border-b border-gray-200 dark:border-gray-700 sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between h-16">
+<div class="flex items-center">
+<span class="material-icons text-primary text-3xl mr-2">directions_car</span>
+<h1 class="text-xl font-bold text-gray-900 dark:text-white">AutoValuator AI</h1>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400 focus:outline-none" onclick="toggleDarkMode()">
+<span class="material-icons dark:hidden">dark_mode</span>
+<span class="material-icons hidden dark:block">light_mode</span>
+</button>
+<a class="text-sm font-medium text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white" href="#">About</a>
+<a class="text-sm font-medium text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white" href="#">Contact</a>
+</div>
+</div>
+</div>
+</nav>
+<main class="flex-grow py-12 px-4 sm:px-6 lg:px-8">
+<div class="max-w-4xl mx-auto">
+<div class="text-center mb-12">
+<h2 class="text-3xl font-extrabold text-gray-900 dark:text-white sm:text-4xl">
+                    Predict Your Car's Selling Price
+                </h2>
+<p class="mt-4 text-lg text-gray-600 dark:text-gray-300">
+                    Use our advanced machine learning model to estimate the market value of your used car instantly.
+                </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 bg-surface-light dark:bg-surface-dark rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+<div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+<h3 class="text-lg font-medium leading-6 text-gray-900 dark:text-white flex items-center">
+<span class="material-icons mr-2 text-primary text-sm">tune</span>
+                            Vehicle Details
+                        </h3>
+</div>
+<form class="p-6 space-y-6" method="POST">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="col-span-1">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300" for="present_price">
+                                    Present Showroom Price (Lakhs)
+                                </label>
+<div class="mt-1 relative rounded-md shadow-sm">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="text-gray-500 sm:text-sm">₹</span>
+</div>
+<input class="focus:ring-primary focus:border-primary block w-full pl-7 pr-12 sm:text-sm border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400" id="present_price" name="present_price" placeholder="e.g. 5.59" step="0.01" type="number" required value="{{ present_price }}"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+<span class="text-gray-500 sm:text-sm">L</span>
+</div>
+</div>
+</div>
+<div class="col-span-1">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300" for="driven_kms">
+                                    Kilometers Driven
+                                </label>
+<div class="mt-1 relative rounded-md shadow-sm">
+<input class="focus:ring-primary focus:border-primary block w-full sm:text-sm border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400" id="driven_kms" name="kms_driven" placeholder="e.g. 27000" type="number" required value="{{ kms_driven }}"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+<span class="text-gray-500 sm:text-sm">km</span>
+</div>
+</div>
+</div>
+<div class="col-span-1">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300" for="car_age">
+                                    Car Age (Years)
+                                </label>
+<div class="mt-1">
+<input class="focus:ring-primary focus:border-primary block w-full sm:text-sm border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400" id="car_age" name="car_age" placeholder="e.g. 5" type="number" required value="{{ car_age }}"/>
+</div>
+</div>
+<div class="col-span-1">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300" for="owner">
+                                    Previous Owners
+                                </label>
+<div class="mt-1">
+<select class="focus:ring-primary focus:border-primary block w-full sm:text-sm border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-white" id="owner" name="owner" required>
+<option value="0" {% if owner == '0' %}selected{% endif %}>0</option>
+<option value="1" {% if owner == '1' %}selected{% endif %}>1</option>
+<option value="2" {% if owner == '2' %}selected{% endif %}>2</option>
+<option value="3" {% if owner == '3' %}selected{% endif %}>3</option>
+</select>
+</div>
+</div>
+<div class="col-span-1 md:col-span-2">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Fuel Type</label>
+<div class="grid grid-cols-3 gap-4">
+<label class="relative flex flex-col bg-white dark:bg-gray-700 p-3 rounded-lg border border-gray-200 dark:border-gray-600 cursor-pointer shadow-sm hover:border-primary focus-within:ring-1 focus-within:ring-primary text-center">
+<input checked="" class="sr-only peer" name="fuel_type" type="radio" value="Petrol" {% if fuel_type == 'Petrol' %}checked{% endif %}/>
+<span class="material-icons text-gray-400 peer-checked:text-primary mb-1">local_gas_station</span>
+<span class="text-sm font-medium text-gray-900 dark:text-white peer-checked:text-primary">Petrol</span>
+<div class="absolute inset-0 border-2 border-transparent peer-checked:border-primary rounded-lg pointer-events-none"></div>
+</label>
+<label class="relative flex flex-col bg-white dark:bg-gray-700 p-3 rounded-lg border border-gray-200 dark:border-gray-600 cursor-pointer shadow-sm hover:border-primary focus-within:ring-1 focus-within:ring-primary text-center">
+<input class="sr-only peer" name="fuel_type" type="radio" value="Diesel" {% if fuel_type == 'Diesel' %}checked{% endif %}/>
+<span class="material-icons text-gray-400 peer-checked:text-primary mb-1">oil_barrel</span>
+<span class="text-sm font-medium text-gray-900 dark:text-white peer-checked:text-primary">Diesel</span>
+<div class="absolute inset-0 border-2 border-transparent peer-checked:border-primary rounded-lg pointer-events-none"></div>
+</label>
+<label class="relative flex flex-col bg-white dark:bg-gray-700 p-3 rounded-lg border border-gray-200 dark:border-gray-600 cursor-pointer shadow-sm hover:border-primary focus-within:ring-1 focus-within:ring-primary text-center">
+<input class="sr-only peer" name="fuel_type" type="radio" value="CNG" {% if fuel_type == 'CNG' %}checked{% endif %}/>
+<span class="material-icons text-gray-400 peer-checked:text-primary mb-1">propane</span>
+<span class="text-sm font-medium text-gray-900 dark:text-white peer-checked:text-primary">CNG</span>
+<div class="absolute inset-0 border-2 border-transparent peer-checked:border-primary rounded-lg pointer-events-none"></div>
+</label>
+</div>
+</div>
+<div class="col-span-1">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300" for="seller_type">
+                                    Seller Type
+                                </label>
+<div class="mt-1">
+<select class="focus:ring-primary focus:border-primary block w-full sm:text-sm border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-white" id="seller_type" name="seller_type" required>
+<option value="Dealer" {% if seller_type == 'Dealer' %}selected{% endif %}>Dealer</option>
+<option value="Individual" {% if seller_type == 'Individual' %}selected{% endif %}>Individual</option>
+</select>
+</div>
+</div>
+<div class="col-span-1">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300" for="transmission">
+                                    Transmission
+                                </label>
+<div class="mt-1">
+<select class="focus:ring-primary focus:border-primary block w-full sm:text-sm border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-white" id="transmission" name="transmission" required>
+<option value="Manual" {% if transmission == 'Manual' %}selected{% endif %}>Manual</option>
+<option value="Automatic" {% if transmission == 'Automatic' %}selected{% endif %}>Automatic</option>
+</select>
+</div>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition duration-150 ease-in-out transform hover:-translate-y-0.5" type="submit">
+                                Calculate Price Prediction
+                            </button>
+</div>
+{% if error %}
+<p class="text-red-500 text-center">{{ error }}</p>
+{% endif %}
+</form>
+</div>
+<div class="lg:col-span-1 space-y-6">
+<div class="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl shadow-lg p-6 text-white text-center relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-lg font-medium opacity-90 mb-2">Estimated Selling Price</h3>
+<div class="text-4xl font-bold mb-1">₹ <span id="prediction-result">{{ "%.2f" | format(prediction) if prediction else '--.--' }}</span> Lakhs</div>
+<p class="text-xs opacity-75 mt-2">Based on current market trends and data.</p>
+</div>
+<div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-white opacity-10 rounded-full"></div>
+<div class="absolute bottom-0 left-0 -mb-4 -ml-4 w-16 h-16 bg-white opacity-10 rounded-full"></div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow border border-gray-200 dark:border-gray-700 p-6">
+<h4 class="text-base font-semibold text-gray-900 dark:text-white mb-4">Why use this tool?</h4>
+<ul class="space-y-3">
+<li class="flex items-start">
+<span class="material-icons text-green-500 text-sm mt-1 mr-2">check_circle</span>
+<p class="text-sm text-gray-600 dark:text-gray-300">Leverages advanced machine learning models trained on extensive car sales data for precise predictions.</p>
+</li>
+<li class="flex items-start">
+<span class="material-icons text-green-500 text-sm mt-1 mr-2">check_circle</span>
+<p class="text-sm text-gray-600 dark:text-gray-300">Provides immediate market valuations to empower informed negotiation strategies.</p>
+</li>
+<li class="flex items-start">
+<span class="material-icons text-green-500 text-sm mt-1 mr-2">check_circle</span>
+<p class="text-sm text-gray-600 dark:text-gray-300">Considers key factors including depreciation rates, fuel efficiency, and seller pricing dynamics.</p>
+</li>
+</ul>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow border border-gray-200 dark:border-gray-700 p-6 flex flex-col items-center justify-center text-center">
+<span class="material-icons text-gray-400 text-4xl mb-2">trending_up</span>
+<p class="text-sm font-medium text-gray-900 dark:text-white">Market Trend</p>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Current market analysis indicates a 5% increase in used car prices over the past quarter.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-white dark:bg-surface-dark border-t border-gray-200 dark:border-gray-700">
+<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+<div class="md:flex md:items-center md:justify-between">
+<div class="flex justify-center md:justify-start space-x-6 md:order-2">
+<a class="text-gray-400 hover:text-gray-500" href="#">
+<span class="sr-only">GitHub</span>
+<svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+<path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path>
+</svg>
+</a>
+</div>
+<div class="mt-8 md:mt-0 md:order-1">
+<p class="text-center text-base text-gray-400 dark:text-gray-500">
+                        © 2025 AutoValuator AI. All rights reserved.
+                    </p>
+</div>
+</div>
+</div>
+</footer>
+
+</body></html>
