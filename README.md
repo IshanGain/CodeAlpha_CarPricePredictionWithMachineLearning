@@ -2,7 +2,7 @@ CAR PRICE PREDICTION:
 - This project predicts the selling price of a used car using a Linear Regression model. The model estimates the price based on key vehicle attributes: present showroom price (in lakhs), kilometers driven, car age (years), number of previous owners, fuel type (Petrol/Diesel/CNG), seller type (Dealer/Individual), and transmission type (Manual/Automatic). The predictions are served through a clean web interface where users can enter these details and instantly see the estimated selling price.
 
 LIVE DEMO:
-- https://codealpha-met3.onrender.com
+- https://carpricepredictionwithmachinelearning.onrender.com/
 
 FEATURES:
 - Implements a Linear Regression model for car price prediction.
