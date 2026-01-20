@@ -1,4 +1,4 @@
-CAR PRICE PREDICTION (INTERNSHIP PROJECT BY CODEALPHA):
+CAR PRICE PREDICTION:
 - This project predicts the selling price of a used car using a Linear Regression model. The model estimates the price based on key vehicle attributes: present showroom price (in lakhs), kilometers driven, car age (years), number of previous owners, fuel type (Petrol/Diesel/CNG), seller type (Dealer/Individual), and transmission type (Manual/Automatic). The predictions are served through a clean web interface where users can enter these details and instantly see the estimated selling price.
 
 LIVE DEMO:
@@ -12,8 +12,8 @@ FEATURES:
 - Web app built in app.py using templates from the templates/ folder for user-friendly predictions.
 
 INSTALLATION:
-- git clone https://github.com/IshanGain/CodeAlpha_CarPricePredictionWithMachineLearning.git
-- cd CodeAlpha_CarPricePredictionWithMachineLearning
+- git clone https://github.com/IshanGain/CarPricePredictionWithMachineLearning.git
+- cd CarPricePredictionWithMachineLearning
 - pip install -r requirements.txt
 
 - Make sure Python and all packages listed in requirements.txt are installed in your environment.
@@ -32,7 +32,7 @@ RUN THE WEB APP:
 - Enter car details in the form, submit, and the app will display the predicted selling price using the trained Linear Regression model.
 
 PROJECT STRUCTURE:
-- CodeAlpha_CarPricePredictionWithMachineLearning/
+- CarPricePredictionWithMachineLearning/
 - ├── CarPrice.ipynb        # Notebook: EDA + model training
 - ├── app.py                # Web app for predictions
 - ├── car data.csv          # Dataset
